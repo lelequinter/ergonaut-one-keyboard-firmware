@@ -1,0 +1,7 @@
+description: Usa el primer binding en Windows y el segundo en un equipo marcado como Mac
+compatible: "ergonaut,behavior-host-morph"
+include: zero_param.yaml
+properties:
+  bindings:
+    type: phandle-array
+    required: true

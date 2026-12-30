@@ -1,0 +1,6 @@
+name: ergonaut-host-morph
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

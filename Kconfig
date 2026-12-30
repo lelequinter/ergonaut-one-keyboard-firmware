@@ -1,0 +1,4 @@
+config ERGONAUT_HOST_MORPH
+    bool
+    default y
+    depends on DT_HAS_ERGONAUT_BEHAVIOR_HOST_MORPH_ENABLED && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)

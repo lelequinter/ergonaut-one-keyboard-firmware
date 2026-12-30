@@ -1,3 +1,4 @@
+// Distribucion del sistema: Espanol (Espana) en Windows y Espanol en Mac
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 40    // default: 10
 
 #include <behaviors.dtsi>
@@ -43,6 +44,56 @@
             flavor = "tap-preferred";
             retro-tap;
         };
+
+        // En la Mac las teclas < > y \ usan el codigo cruzado
+        lt_host: lt_host {
+            compatible = "ergonaut,behavior-host-morph";
+            #binding-cells = <0>;
+            bindings = <&kp NON_US_BACKSLASH>, <&kp GRAVE>;
+        };
+
+        gt_host: gt_host {
+            compatible = "ergonaut,behavior-host-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LS(NON_US_BACKSLASH)>, <&kp LS(GRAVE)>;
+        };
+
+        bslh_host: bslh_host {
+            compatible = "ergonaut,behavior-host-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RA(GRAVE)>, <&kp RA(NON_US_BACKSLASH)>;
+        };
+
+        tilde_host: tilde_host {
+            compatible = "ergonaut,behavior-host-morph";
+            #binding-cells = <0>;
+            bindings = <&tilde_win>, <&tilde_mac>;
+        };
+
+        // 1 = este equipo es la Mac, 0 = este equipo es Windows
+        host_set: host_set {
+            compatible = "ergonaut,behavior-host-set";
+            #binding-cells = <1>;
+        };
+    };
+
+    // La virgulilla es tecla muerta en Espanol: se envia seguida de espacio para que salga sola
+    macros {
+        tilde_win: tilde_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&kp RA(NUMBER_4) &kp SPACE>;
+        };
+
+        tilde_mac: tilde_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <15>;
+            tap-ms = <15>;
+            bindings = <&kp RA(SEMICOLON) &kp SPACE>;
+        };
     };
 
     keymap {
@@ -72,8 +123,8 @@
             display-name = "Symbols";
             bindings = <
 &kp RA(NUMBER_1)  &kp EXCLAMATION  &kp AT  &kp RA(NUMBER_3)  &kp DOLLAR  &kp PERCENT  &kp CARET             &kp AMPERSAND             &kp ASTERISK          &kp LEFT_PARENTHESIS   &kp LS(N0)            &kp EQUAL
-&trans            &none            &none   &none             &none       &none        &kp NON_US_BACKSLASH  &kp LS(NON_US_BACKSLASH)  &kp RA(SINGLE_QUOTE)  &kp RA(NON_US_HASH)    &kp RA(SEMICOLON)     &kp LEFT_BRACKET
-&kp CAPSLOCK      &none            &none   &none             &none       &none        &kp LS(MINUS)         &kp LS(RIGHT_BRACKET)     &kp RA(LEFT_BRACKET)  &kp RA(RIGHT_BRACKET)  &kp LS(LEFT_BRACKET)  &kp RA(GRAVE)
+&trans            &kp RA(NUMBER_2) &kp GRAVE  &kp LS(GRAVE)             &none       &none        &lt_host              &gt_host                   &kp RA(SINGLE_QUOTE)  &kp RA(NON_US_HASH)    &tilde_host           &kp LEFT_BRACKET
+&trans            &none            &none   &none             &none       &none        &kp LS(MINUS)         &kp LS(RIGHT_BRACKET)     &kp RA(LEFT_BRACKET)  &kp RA(RIGHT_BRACKET)  &kp LS(LEFT_BRACKET)  &bslh_host
                                            &trans            &trans      &trans       &trans                &trans                    &trans
             >;
         };
@@ -82,7 +133,7 @@
             display-name = "ADJ";
             bindings = <
 &kp F1      &kp F2        &kp F3        &kp F4        &kp F5        &kp F6        &kp F7       &kp F8  &kp F9  &kp F10  &kp F11  &kp F12
-&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none        &none   &none   &none    &none    &none
+&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none        &host_set 1  &host_set 0   &none    &none    &none
 &sys_reset  &none         &none         &none         &none         &bootloader   &bootloader  &none   &none   &none    &none    &sys_reset
                                         &trans        &trans        &trans        &none        &trans  &trans
             >;
@@ -91,7 +142,7 @@
         Numpad {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_MINUS  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DIVIDE    &kp KP_NUM
-&trans  &trans  &trans  &trans  &trans  &trans  &kp KP_PLUS   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_MULTIPLY  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &kp KP_PLUS   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_MULTIPLY  &kp CAPSLOCK
 &trans  &trans  &trans  &trans  &trans  &trans  &kp KP_DOT    &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_NUMBER_0  &trans
                         &trans  &trans  &trans  &trans        &trans           &trans
             >;
